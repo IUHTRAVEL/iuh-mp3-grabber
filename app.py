@@ -74,6 +74,12 @@ class Handler(BaseHTTPRequestHandler):
                           {"Cache-Control": "no-cache"})
             self.wfile.write(body)
             return
+        if path == "/robots.txt":
+            body=b"User-agent: *\nAllow: /\nSitemap: https://iuh-mp3-grabber.dockhosting.cloud/sitemap.xml\n"
+            self._headers(200,"text/plain",len(body)); self.wfile.write(body); return
+        if path == "/sitemap.xml":
+            body=b'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://iuh-mp3-grabber.dockhosting.cloud/</loc></url></urlset>'
+            self._headers(200,"application/xml",len(body)); self.wfile.write(body); return
         if path.startswith("/downloads/"):
             name = os.path.basename(unquote(path[len("/downloads/"):]))
             fp = os.path.join(DL, name)
