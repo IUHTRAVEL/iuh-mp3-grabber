@@ -74,6 +74,21 @@ class Handler(BaseHTTPRequestHandler):
                           {"Cache-Control": "no-cache"})
             self.wfile.write(body)
             return
+        static = {"/manifest.webmanifest": ("manifest.webmanifest", "application/manifest+json"),
+                  "/sw.js": ("sw.js", "application/javascript"),
+                  "/icon-192.png": ("icon-192.png", "image/png"),
+                  "/icon-512.png": ("icon-512.png", "image/png"),
+                  "/apple-touch-icon.png": ("apple-touch-icon.png", "image/png")}
+        if path in static:
+            fn, ctype = static[path]
+            with open(os.path.join(BASE, fn), "rb") as f:
+                body = f.read()
+            extra = {"Cache-Control": "no-cache"} if path in ("/sw.js", "/manifest.webmanifest") else {"Cache-Control": "public, max-age=86400"}
+            if path == "/sw.js":
+                extra["Service-Worker-Allowed"] = "/"
+            self._headers(200, ctype, len(body), extra)
+            self.wfile.write(body)
+            return
         if path == "/robots.txt":
             body=b"User-agent: *\nAllow: /\nSitemap: https://iuh-mp3-grabber.dockhosting.cloud/sitemap.xml\n"
             self._headers(200,"text/plain",len(body)); self.wfile.write(body); return

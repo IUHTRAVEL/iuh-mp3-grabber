@@ -4,7 +4,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg curl \
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
-COPY app.py index.html ./
+COPY app.py index.html manifest.webmanifest sw.js icon-192.png icon-512.png apple-touch-icon.png ./
 RUN mkdir -p downloads && useradd -m appuser && chown -R appuser /app
 USER appuser
 ENV PORT=8080

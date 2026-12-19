@@ -7,6 +7,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0b0f">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MP3 Grabber">
 <title>Link to MP3 Converter | Video to MP3 &amp; Video to Audio Online - IUH MP3 Grabber</title>
 <meta name="keywords" content="link to mp3, mp3 converter, video to mp3, video to audio, video link to audio, fb link to audio, facebook to mp3, yt link to audio, youtube to mp3, yt to mp3, insta link to audio, instagram to mp3, tiktok to mp3, tiktok video to audio, online mp3 converter, free mp3 converter, audio extractor, IUH MP3 Grabber">
 <meta name="author" content="Islam Ul Haq, IUH Studio">
@@ -82,6 +89,7 @@
       <div><label for="trimEnd">Trim end (sec)</label><input id="trimEnd" type="number" min="0" placeholder="Full" style="width:100%;padding:14px;border-radius:14px;border:1px solid #333344;background:#0e0e14;color:#fff;font-size:16px"></div>
     </div>
     <button id="convertBtn" type="button">Convert to MP3</button>
+    <button class="paste" id="installBtn" type="button" style="display:none">Install App on Mobile</button>
     <button class="paste" id="shareBtn" type="button">Share this tool</button>
     <div id="recent" style="margin-top:14px;font-size:14px;color:#b8b2a3"></div>
     <div class="bar" id="bar"><i></i></div>
@@ -115,6 +123,11 @@
 </div>
 
 <script>
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}
+let deferredInstall=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;document.getElementById('installBtn').style.display='block';});
+document.getElementById('installBtn').addEventListener('click',async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;document.getElementById('installBtn').style.display='none';});
+window.addEventListener('appinstalled',()=>{document.getElementById('installBtn').style.display='none';});
 // Jab ye page server.py ke sath host hoga to /api/convert khud chalega.
 // Sirf preview file kholne par backend nahi hota, is liye wazeh message ayega.
 const API = "/api/convert";
