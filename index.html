@@ -56,7 +56,26 @@
   #result a{display:block;text-align:center;margin-top:12px;padding:15px;border-radius:12px;background:#2fae5f;color:#fff;text-decoration:none;font-weight:800;font-size:17px}
   .sites{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:22px 0 0}
   .sites span{border:1px solid #333344;border-radius:99px;padding:7px 13px;font-size:13px;color:#cfc9b8}
-  h2{color:#e8c766;margin-top:0} section p{line-height:1.7;color:#d8d2c2} .note{font-size:13px;color:#8f8a7c;text-align:center;line-height:1.6;margin-top:22px}
+  h2{color:#e8c766;margin-top:0}
+  .music-tools{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+  .music-tools input{flex:1;min-width:180px;padding:14px;border-radius:14px;border:1px solid #333344;background:#0e0e14;color:#fff;font-size:16px;outline:none}
+  .music-tools input:focus{border-color:#e8c766}
+  .track{display:flex;gap:12px;align-items:center;background:#0e0e14;border:1px solid #2a2a36;border-radius:16px;padding:14px;margin-top:10px}
+  .track-main{flex:1;min-width:0}
+  .track-title{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .track-meta{font-size:13px;color:#b8b2a3;margin-top:4px}
+  .track-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .small-btn{width:auto;margin:0;padding:10px 13px;border-radius:11px;font-size:14px}
+  .play-btn{background:linear-gradient(135deg,#f3d27a,#c9962e);color:#161006}
+  .ghost-btn{background:#22222e;color:#f5f1e6;border:1px solid #3a3a4d}
+  .danger-btn{background:#3a1717;color:#ffb4b4;border:1px solid #6b2a2a}
+  .rename-input{width:100%;padding:12px;border-radius:11px;border:1px solid #e8c766;background:#15151d;color:#fff;font-size:16px;outline:none}
+  #musicPlayer{width:100%;margin-top:14px;display:none}
+  .empty-music{color:#b8b2a3;line-height:1.6;padding:8px 0}
+  .add-music-btn{margin-top:4px}
+  #addMusicStatus{font-size:14px;color:#9fe8b1;line-height:1.5;margin-top:10px;min-height:21px}
+  #addMusicStatus.error{color:#ff9c9c}
+  @media(max-width:560px){.track{align-items:flex-start;flex-direction:column}.track-actions{justify-content:flex-start}} section p{line-height:1.7;color:#d8d2c2} .note{font-size:13px;color:#8f8a7c;text-align:center;line-height:1.6;margin-top:22px}
 </style>
 </head>
 <body>
@@ -102,6 +121,19 @@
   </div>
 
   <div class="sites"><span>YouTube</span><span>Facebook</span><span>Instagram</span><span>TikTok</span><span>More</span></div>
+  <section class="card" style="margin-top:18px" id="my-music">
+    <h2>My Music — Private Library</h2>
+    <p>Converted audio automatically saves here, privately inside this browser/app on your device. You can also add music already saved in your gallery or files. It is not uploaded to a public gallery, and every user sees only their own music. Use Rename to give any track a clear name.</p>
+    <button class="add-music-btn" id="addMusicBtn" type="button">Add Music from Gallery / Files</button>
+    <input id="addMusicInput" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.opus,.aac,.flac" multiple hidden>
+    <div id="addMusicStatus" role="status" aria-live="polite"></div>
+    <div class="music-tools">
+      <input id="musicSearch" type="search" placeholder="Search my music..." aria-label="Search my music">
+    </div>
+    <div id="musicCount" class="track-meta"></div>
+    <audio id="musicPlayer" controls preload="metadata"></audio>
+    <div id="musicList"><div class="empty-music">Loading your private music...</div></div>
+  </section>
   
   <section class="card" style="margin-top:18px" id="link-to-mp3"><h2>Link to MP3 Converter Online</h2><p>IUH MP3 Grabber is a free online <strong>link to MP3</strong> tool by IUH Studio. Paste a public video link, choose quality, and this <strong>MP3 converter</strong> turns your <strong>video link to audio</strong> in seconds. It works as a <strong>video to MP3</strong> and <strong>video to audio</strong> converter on mobile or PC — no installation and no sign-up needed.</p></section>
   <section class="card" style="margin-top:18px" id="youtube-to-mp3"><h2>YouTube Link to Audio (YT to MP3)</h2><p>Need a <strong>YT link to audio</strong> converter? Copy your own or permission-based YouTube video link, paste it above, and download the sound as MP3. Choose 128, 192, 256 or 320 kbps for clear <strong>YouTube to MP3</strong> audio.</p></section>
@@ -112,7 +144,7 @@
   <section class="card" style="margin-top:18px"><h2>Owner</h2><p><strong>Islam Ul Haq</strong><br>Founder, IUH Studio / IUH Marketing<br>AI Content Creator and Video Editor<br>Website: <a href="https://iuh-marketing.netlify.app" style="color:#e8c766">iuh-marketing.netlify.app</a></p></section>
   <section class="card" style="margin-top:18px"><h2>About IUH Studio</h2><p>IUH Studio creates AI video ads, UGC ads, cinematic storytelling ads, short-form editing and AI podcast production for brands worldwide.</p></section>
   <section class="card" style="margin-top:18px" id="faq"><h2>Video to Audio Converter — FAQ</h2><p><strong>How do I convert a video link to MP3?</strong><br>Copy a public video link, paste it above, pick quality and press Convert.</p><p><strong>Which links work?</strong><br>Public YouTube, Facebook, Instagram, TikTok, X, Vimeo and SoundCloud links.</p><p><strong>Is this MP3 converter free?</strong><br>Yes — free on mobile and PC, no account needed. Only convert content you own or have permission to use.</p></section>
-  <section class="card" style="margin-top:18px"><h2>Terms and Privacy</h2><p>Only download content you own or have permission to use. Converted files are temporary and auto-deleted. We do not store your personal data. IUH MP3 Grabber is an independent tool and is not affiliated with YouTube, Facebook, Instagram, TikTok or Google.</p></section>
+  <section class="card" style="margin-top:18px"><h2>Terms and Privacy</h2><p>Only download content you own or have permission to use. Server conversion files are temporary and auto-deleted. My Music saves converted audio privately in your own browser storage on your device; it is not shared with other users. We do not store your personal data. IUH MP3 Grabber is an independent tool and is not affiliated with YouTube, Facebook, Instagram, TikTok or Google.</p></section>
   <footer class="note">© 2026 IUH Studio. All Rights Reserved.<br>Owner: Islam Ul Haq | IUH MP3 Grabber<br><br>
   <a href="https://iuh-mp3-grabber.dockhosting.cloud/" style="color:#e8c766">IUH MP3 Grabber</a> |
   <a href="https://iuh-marketing.netlify.app" style="color:#e8c766">IUH Marketing</a> |
@@ -154,6 +186,151 @@ $("pasteBtn").addEventListener("click", async ()=>{
 
 function showRecent(){try{let r=JSON.parse(localStorage.getItem("iuh_recent")||"[]");if(r.length)$("recent").innerHTML="<strong>Recent conversions:</strong><br>"+r.map(x=>x.replace(/</g,"&lt;")).join("<br>");}catch(e){}}
 showRecent();
+
+// My Music: private per-browser/per-device library in IndexedDB.
+// Har user ka music usi ke browser/app storage mein rehta hai; server/public gallery par nahi jata.
+const MUSIC_DB="iuh_mp3_my_music", MUSIC_STORE="tracks";
+let musicTracks=[], currentTrackId=null, currentObjectUrl=null, renamingTrackId=null;
+function openMusicDB(){return new Promise((resolve,reject)=>{
+  if(!("indexedDB" in window)){reject(new Error("IndexedDB supported nahi hai"));return;}
+  const req=indexedDB.open(MUSIC_DB,1);
+  req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(MUSIC_STORE)){const store=db.createObjectStore(MUSIC_STORE,{keyPath:"id"});store.createIndex("createdAt","createdAt",{unique:false});}};
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+});}
+function musicTx(mode,fn){return openMusicDB().then(db=>new Promise((resolve,reject)=>{
+  const tx=db.transaction(MUSIC_STORE,mode),store=tx.objectStore(MUSIC_STORE);let out;
+  try{out=fn(store);}catch(e){reject(e);return;}
+  tx.oncomplete=()=>{db.close();resolve(out&&out.result!==undefined?out.result:out);};
+  tx.onerror=()=>{db.close();reject(tx.error);};
+}));}
+function formatBytes(n){if(!n&&n!==0)return"";const u=["B","KB","MB","GB"];let i=0;while(n>=1024&&i<u.length-1){n/=1024;i++;}return n.toFixed(i?1:0)+" "+u[i];}
+function escapeHtml(x){return String(x||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function trackExtension(track){const fromName=String(track.filename||"").match(/\.([a-z0-9]{2,5})$/i);return (fromName?fromName[1]:(track.format||"mp3")).toLowerCase();}
+function cleanTrackTitle(value,track){let title=String(value||"").trim().replace(/\s+/g," ");const ext=trackExtension(track);if(title.toLowerCase().endsWith("."+ext))title=title.slice(0,-(ext.length+1)).trim();return title;}
+function filenameForTrack(track){const ext=trackExtension(track);let base=cleanTrackTitle(track.title||track.filename||"audio",track).replace(/[\\/:*?"<>|]/g,"-").replace(/^\.+|\.+$/g,"").trim();if(!base)base="audio";return base+"."+ext;}
+async function loadMusic(){
+  try{
+    const rows=await musicTx("readonly",store=>store.getAll());
+    musicTracks=(rows||[]).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  }catch(e){musicTracks=[];$("musicList").innerHTML='<div class="empty-music">My Music is browser mein available nahi hai.</div>';}
+  renderMusic();
+}
+function renderMusic(){
+  const q=($("musicSearch").value||"").trim().toLowerCase();
+  const rows=musicTracks.filter(t=>!q||String(t.title||"").toLowerCase().includes(q)||String(t.filename||"").toLowerCase().includes(q));
+  $("musicCount").textContent=musicTracks.length?musicTracks.length+" track(s) saved privately on this device":"No tracks saved yet";
+  if(!rows.length){$("musicList").innerHTML='<div class="empty-music">'+(musicTracks.length?"Search se koi track nahi mila.":"Abhi My Music khaali hai. Upar se convert karein ya Add Music se gallery/files ka music yahan add karein.")+'</div>';return;}
+  $("musicList").innerHTML=rows.map(t=>{
+    const when=t.createdAt?new Date(t.createdAt).toLocaleString():"";
+    const playing=currentTrackId===t.id && !$("musicPlayer").paused;
+    const renaming=String(renamingTrackId)===String(t.id);
+    const titleHtml=renaming
+      ? '<input class="rename-input" type="text" maxlength="120" value="'+escapeHtml(cleanTrackTitle(t.title||t.filename||"Audio",t))+'" data-rename-input="'+escapeHtml(t.id)+'" aria-label="New track name">'
+      : '<div class="track-title" title="'+escapeHtml(t.title||t.filename||"Audio")+'">'+escapeHtml(t.title||t.filename||"Audio")+'</div>';
+    const actionsHtml=renaming
+      ? '<button class="small-btn play-btn" type="button" data-action="save-rename" data-id="'+escapeHtml(t.id)+'">Save</button><button class="small-btn ghost-btn" type="button" data-action="cancel-rename" data-id="'+escapeHtml(t.id)+'">Cancel</button>'
+      : '<button class="small-btn play-btn" type="button" data-action="play" data-id="'+escapeHtml(t.id)+'">'+(playing?"Pause":"Play")+'</button><button class="small-btn ghost-btn" type="button" data-action="rename" data-id="'+escapeHtml(t.id)+'">Rename</button><button class="small-btn ghost-btn" type="button" data-action="download" data-id="'+escapeHtml(t.id)+'">Download</button><button class="small-btn danger-btn" type="button" data-action="delete" data-id="'+escapeHtml(t.id)+'">Delete</button>';
+    return '<div class="track"><div class="track-main">'+titleHtml+'<div class="track-meta">'+escapeHtml([t.format?String(t.format).toUpperCase():"",formatBytes(t.size),when].filter(Boolean).join(" • "))+'</div></div><div class="track-actions">'+actionsHtml+'</div></div>';
+  }).join("");
+}
+async function saveToMyMusic(data){
+  const res=await fetch(data.download_url);
+  if(!res.ok)throw new Error("Converted file My Music mein save nahi ho saki");
+  const blob=await res.blob();
+  const track={id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())+"-"+Math.random().toString(16).slice(2)),title:data.title||data.filename||"Audio",filename:data.filename||"audio.mp3",format:$("format").value,size:blob.size,createdAt:Date.now(),blob:blob};
+  await musicTx("readwrite",store=>store.put(track));
+  await loadMusic();
+  return track;
+}
+const AUDIO_EXTENSIONS=new Set(["mp3","m4a","wav","ogg","opus","aac","flac","webm","mp4"]);
+function isAudioFile(file){
+  if(file.type&&file.type.startsWith("audio/"))return true;
+  const ext=String(file.name||"").split(".").pop().toLowerCase();
+  return AUDIO_EXTENSIONS.has(ext);
+}
+async function addFilesToMyMusic(fileList){
+  const files=Array.from(fileList||[]);
+  const status=$("addMusicStatus"),button=$("addMusicBtn");
+  if(!files.length)return;
+  const audioFiles=files.filter(isAudioFile);
+  const skipped=files.length-audioFiles.length;
+  if(!audioFiles.length){
+    status.className="error";status.textContent="Koi audio file select nahi hui. MP3 ya doosri audio files select karein.";return;
+  }
+  button.disabled=true;button.textContent="Adding Music...";
+  status.className="";status.textContent=audioFiles.length+" track(s) My Music mein save ho rahe hain...";
+  let saved=0,failed=0;
+  const baseTime=Date.now();
+  for(let i=0;i<audioFiles.length;i++){
+    const file=audioFiles[i];
+    const ext=(String(file.name||"audio.mp3").split(".").pop()||"mp3").toLowerCase();
+    const title=String(file.name||"Audio").replace(/\.[^.]+$/,"").trim()||"Audio";
+    const track={
+      id:(crypto.randomUUID?crypto.randomUUID():String(baseTime)+"-"+i+"-"+Math.random().toString(16).slice(2)),
+      title:title,filename:file.name||(title+"."+ext),format:ext,size:file.size,
+      createdAt:baseTime+i,blob:file
+    };
+    try{await musicTx("readwrite",store=>store.put(track));saved++;}
+    catch(e){failed++;}
+  }
+  await loadMusic();
+  button.disabled=false;button.textContent="Add Music from Gallery / Files";
+  status.className=(failed&&!saved)?"error":"";
+  status.textContent=saved+" track(s) My Music private library mein add ho gaye."+
+    (skipped?" "+skipped+" non-audio file(s) skip ho gayin.":"")+
+    (failed?" "+failed+" file(s) save nahi ho sakin; device storage check karein.":"");
+}
+$("addMusicBtn").addEventListener("click",()=>$("addMusicInput").click());
+$("addMusicInput").addEventListener("change",async e=>{
+  try{await addFilesToMyMusic(e.target.files);}
+  finally{e.target.value="";}
+});
+function setPlayerTrack(track){
+  const player=$("musicPlayer");
+  if(currentObjectUrl)URL.revokeObjectURL(currentObjectUrl);
+  currentObjectUrl=URL.createObjectURL(track.blob);currentTrackId=track.id;
+  player.src=currentObjectUrl;player.style.display="block";
+}
+$("musicSearch").addEventListener("input",renderMusic);
+$("musicPlayer").addEventListener("play",renderMusic);
+$("musicPlayer").addEventListener("pause",renderMusic);
+$("musicPlayer").addEventListener("ended",renderMusic);
+$("musicList").addEventListener("click",async e=>{
+  const btn=e.target.closest("button[data-action]");if(!btn)return;
+  const track=musicTracks.find(t=>String(t.id)===String(btn.dataset.id));if(!track)return;
+  const player=$("musicPlayer");
+  if(btn.dataset.action==="rename"){
+    renamingTrackId=track.id;renderMusic();
+    const input=$("musicList").querySelector('input[data-rename-input="'+CSS.escape(String(track.id))+'"]');
+    if(input){input.focus();input.select();}
+  }else if(btn.dataset.action==="cancel-rename"){
+    renamingTrackId=null;renderMusic();
+  }else if(btn.dataset.action==="save-rename"){
+    const input=$("musicList").querySelector('input[data-rename-input="'+CSS.escape(String(track.id))+'"]');
+    const newTitle=cleanTrackTitle(input?input.value:"",track);
+    if(!newTitle){if(input){input.focus();input.setAttribute("aria-invalid","true");}return;}
+    track.title=newTitle;track.filename=filenameForTrack(track);
+    btn.disabled=true;btn.textContent="Saving...";
+    try{await musicTx("readwrite",store=>store.put(track));renamingTrackId=null;await loadMusic();}
+    catch(err){btn.disabled=false;btn.textContent="Save";alert("Naam save nahi ho saka. Dobara try karein.");}
+  }else if(btn.dataset.action==="play"){
+    if(currentTrackId===track.id&&player.src){if(player.paused)await player.play().catch(()=>{});else player.pause();}
+    else{setPlayerTrack(track);await player.play().catch(()=>{});}
+    renderMusic();
+  }else if(btn.dataset.action==="download"){
+    const url=URL.createObjectURL(track.blob);const a=document.createElement("a");a.href=url;a.download=filenameForTrack(track);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }else if(btn.dataset.action==="delete"){
+    if(!confirm("Ye track My Music se delete kar dein?"))return;
+    if(currentTrackId===track.id){player.pause();player.removeAttribute("src");player.load();player.style.display="none";currentTrackId=null;if(currentObjectUrl){URL.revokeObjectURL(currentObjectUrl);currentObjectUrl=null;}}
+    await musicTx("readwrite",store=>store.delete(track.id));await loadMusic();
+  }
+});
+$("musicList").addEventListener("keydown",e=>{
+  const input=e.target.closest("input[data-rename-input]");if(!input)return;
+  if(e.key==="Enter"){e.preventDefault();const btn=$("musicList").querySelector('button[data-action="save-rename"][data-id="'+CSS.escape(input.dataset.renameInput)+'"]');if(btn)btn.click();}
+  else if(e.key==="Escape"){e.preventDefault();renamingTrackId=null;renderMusic();}
+});
+loadMusic();
 $("shareBtn").addEventListener("click",async()=>{const d={title:"IUH MP3 Grabber",text:"Free Link to MP3 Converter",url:location.href};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);statusEl.textContent="Tool ka link copy ho gaya.";}}catch(e){}});
 $("convertBtn").addEventListener("click", async ()=>{
   const url = urlInput.value.trim();
@@ -170,7 +347,9 @@ $("convertBtn").addEventListener("click", async ()=>{
     $("resultTitle").textContent = data.title || "Your MP3 is ready";
     const a=$("downloadLink"); a.href=data.download_url; a.setAttribute("download", data.filename || "audio.mp3");
     $("result").style.display="block";
-    statusEl.textContent="Ho gaya. Neeche green button se download kar lein. Convert another ke liye naya link paste karein.";
+    statusEl.textContent="Ho gaya. My Music private library mein save ho raha hai...";
+    try{await saveToMyMusic(data);statusEl.textContent="Ho gaya. Audio My Music private library mein save ho gaya hai. Wahan se play ya download kar lein.";}
+    catch(saveErr){statusEl.textContent="Conversion ho gaya, lekin My Music mein save nahi ho saka. Green button se download kar lein.";}
     try{let r=JSON.parse(localStorage.getItem("iuh_recent")||"[]");r.unshift(data.title||"Audio");r=r.slice(0,5);localStorage.setItem("iuh_recent",JSON.stringify(r));showRecent();}catch(e){}
   }catch(e){
     statusEl.className="error";
