@@ -83,7 +83,7 @@ class Handler(BaseHTTPRequestHandler):
         if path.startswith("/downloads/"):
             name = os.path.basename(unquote(path[len("/downloads/"):]))
             fp = os.path.join(DL, name)
-            if name.endswith(".mp3") and os.path.isfile(fp):
+            if name.rsplit(".",1)[-1].lower() in ("mp3","m4a","wav") and os.path.isfile(fp):
                 with open(fp, "rb") as f:
                     body = f.read()
                 self._headers(200, "audio/mpeg", len(body), {
@@ -108,21 +108,38 @@ class Handler(BaseHTTPRequestHandler):
             quality = str(data.get("quality", "192"))
             if quality not in ("128", "192", "256", "320"):
                 quality = "192"
-            if not re.match(r"^https?://", url) or not host_ok(url):
-                return self.send_json(400, {"error":
-                    "Sahi YouTube / Facebook / Instagram / TikTok link dein."})
+            fmt = str(data.get("format", "mp3")).lower()
+            if fmt not in ("mp3", "m4a", "wav"):
+                fmt = "mp3"
+            def _sec(v):
+                try:
+                    n = int(float(v)); return n if 0 <= n <= MAX_SECONDS else None
+                except Exception:
+                    return None
+            t0, t1 = _sec(data.get("trim_start")), _sec(data.get("trim_end"))
+            if re.match(r"^https?://", url):
+                if not host_ok(url):
+                    return self.send_json(400, {"error":
+                        "Sahi YouTube / Facebook / Instagram / TikTok link dein."})
+                target = url
+            elif 2 <= len(url) <= 120:
+                target = "ytsearch1:" + url  # keyword search, top sites jaisa
+            else:
+                return self.send_json(400, {"error": "Link paste karein ya song ka naam likhein."})
             job = uuid.uuid4().hex[:10]
             out = os.path.join(DL, f"%(title).60s-{job}.%(ext)s")
-            cmd = [sys.executable, "-m", "yt_dlp", "-x", "--audio-format", "mp3",
+            cmd = [sys.executable, "-m", "yt_dlp", "-x", "--audio-format", fmt,
                    "--audio-quality", quality + "K", "--no-playlist",
                    "--max-filesize", "100M",
                    "--match-filter", f"duration <= {MAX_SECONDS}",
                    "--socket-timeout", "30", "--retries", "2",
-                   "-o", out, url]
+                   "-o", out, target]
+            if t0 is not None or t1 is not None:
+                cmd[3:3] = ["--download-sections", f"*{t0 or 0}-{t1 if t1 else ''}", "--force-keyframes-at-cuts"]
             if os.environ.get("IUH_INSECURE") == "1":  # sirf local test VM cert masla
                 cmd.insert(3, "--no-check-certificate")
             r = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
-            files = [f for f in os.listdir(DL) if job in f and f.endswith(".mp3")]
+            files = [f for f in os.listdir(DL) if job in f and f.rsplit(".",1)[-1].lower() in ("mp3","m4a","wav")]
             if r.returncode != 0 or not files:
                 tail = (r.stderr or r.stdout or "").strip().splitlines()
                 msg = tail[-1][:300] if tail else "Conversion failed"

@@ -60,7 +60,7 @@
 
   <div class="card">
     <label for="url">Video link to audio — paste your link</label>
-    <input id="url" type="url" inputmode="url" autocomplete="off" placeholder="Paste YouTube / Facebook / Instagram / TikTok link">
+    <input id="url" type="url" inputmode="url" autocomplete="off" placeholder="Paste link OR type song / video name to search">
     <button class="paste" id="pasteBtn" type="button">Paste from clipboard</button>
     <div class="platform" id="platform"></div>
 
@@ -76,7 +76,14 @@
       </div>
     </div>
 
+    <div class="row">
+      <div><label for="format">Format</label><select id="format"><option value="mp3" selected>MP3</option><option value="m4a">M4A</option><option value="wav">WAV</option></select></div>
+      <div><label for="trimStart">Trim start (sec)</label><input id="trimStart" type="number" min="0" placeholder="0" style="width:100%;padding:14px;border-radius:14px;border:1px solid #333344;background:#0e0e14;color:#fff;font-size:16px"></div>
+      <div><label for="trimEnd">Trim end (sec)</label><input id="trimEnd" type="number" min="0" placeholder="Full" style="width:100%;padding:14px;border-radius:14px;border:1px solid #333344;background:#0e0e14;color:#fff;font-size:16px"></div>
+    </div>
     <button id="convertBtn" type="button">Convert to MP3</button>
+    <button class="paste" id="shareBtn" type="button">Share this tool</button>
+    <div id="recent" style="margin-top:14px;font-size:14px;color:#b8b2a3"></div>
     <div class="bar" id="bar"><i></i></div>
     <div id="status"></div>
 
@@ -97,12 +104,12 @@
   <section class="card" style="margin-top:18px"><h2>Owner</h2><p><strong>Islam Ul Haq</strong><br>Founder, IUH Studio / IUH Marketing<br>AI Content Creator and Video Editor<br>Website: <a href="https://iuh-marketing.netlify.app" style="color:#e8c766">iuh-marketing.netlify.app</a></p></section>
   <section class="card" style="margin-top:18px"><h2>About IUH Studio</h2><p>IUH Studio creates AI video ads, UGC ads, cinematic storytelling ads, short-form editing and AI podcast production for brands worldwide.</p></section>
   <section class="card" style="margin-top:18px" id="faq"><h2>Video to Audio Converter — FAQ</h2><p><strong>How do I convert a video link to MP3?</strong><br>Copy a public video link, paste it above, pick quality and press Convert.</p><p><strong>Which links work?</strong><br>Public YouTube, Facebook, Instagram, TikTok, X, Vimeo and SoundCloud links.</p><p><strong>Is this MP3 converter free?</strong><br>Yes — free on mobile and PC, no account needed. Only convert content you own or have permission to use.</p></section>
-  <section class="card" style="margin-top:18px"><h2>Terms and Privacy</h2><p>Only download content you own or have permission to use. Converted files are temporary and auto-deleted. We do not store your personal data.</p></section>
+  <section class="card" style="margin-top:18px"><h2>Terms and Privacy</h2><p>Only download content you own or have permission to use. Converted files are temporary and auto-deleted. We do not store your personal data. IUH MP3 Grabber is an independent tool and is not affiliated with YouTube, Facebook, Instagram, TikTok or Google.</p></section>
   <footer class="note">© 2026 IUH Studio. All Rights Reserved.<br>Owner: Islam Ul Haq | IUH MP3 Grabber<br><br>
   <a href="https://iuh-mp3-grabber.dockhosting.cloud/" style="color:#e8c766">IUH MP3 Grabber</a> |
   <a href="https://iuh-marketing.netlify.app" style="color:#e8c766">IUH Marketing</a> |
   <a href="https://iuhtravel.github.io" style="color:#e8c766">IUH Travel</a> |
-  <a href="https://storied-gaufre-608377.netlify.app/" style="color:#e8c766">Moonrise Coffee</a><br>
+<br>
   Contact: <a href="mailto:islamulhaq787@gmail.com" style="color:#e8c766">islamulhaq787@gmail.com</a></footer>
 <p class="note">Only download content you own or have permission to use. Max 30 minutes.<br>By IUH Studio</p>
 </div>
@@ -132,22 +139,26 @@ $("pasteBtn").addEventListener("click", async ()=>{
   }catch(e){ statusEl.textContent="Clipboard permission nahi mili. Link ko long-press karke paste kar dein."; }
 });
 
+function showRecent(){try{let r=JSON.parse(localStorage.getItem("iuh_recent")||"[]");if(r.length)$("recent").innerHTML="<strong>Recent conversions:</strong><br>"+r.map(x=>x.replace(/</g,"&lt;")).join("<br>");}catch(e){}}
+showRecent();
+$("shareBtn").addEventListener("click",async()=>{const d={title:"IUH MP3 Grabber",text:"Free Link to MP3 Converter",url:location.href};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);statusEl.textContent="Tool ka link copy ho gaya.";}}catch(e){}});
 $("convertBtn").addEventListener("click", async ()=>{
   const url = urlInput.value.trim();
   statusEl.className=""; $("result").style.display="none";
-  if(!/^https?:\/\/.+/i.test(url)){ statusEl.className="error"; statusEl.textContent="Pehle sahi video link paste karein."; return; }
+  if(!url){ statusEl.className="error"; statusEl.textContent="Pehle link paste karein ya song ka naam likhein."; return; }
   const btn=$("convertBtn"); btn.disabled=true; btn.textContent="Converting...";
   $("bar").style.display="block";
   statusEl.textContent="Video se audio nikala ja raha hai, thora wait karein...";
   try{
     const res = await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({url:url,quality:$("quality").value})});
+      body:JSON.stringify({url:url,quality:$("quality").value,format:$("format").value,trim_start:$("trimStart").value,trim_end:$("trimEnd").value})});
     const data = await res.json().catch(()=>({}));
     if(!res.ok || !data.download_url) throw new Error(data.error || "Conversion failed");
     $("resultTitle").textContent = data.title || "Your MP3 is ready";
     const a=$("downloadLink"); a.href=data.download_url; a.setAttribute("download", data.filename || "audio.mp3");
     $("result").style.display="block";
-    statusEl.textContent="Ho gaya. Neeche green button se MP3 download kar lein.";
+    statusEl.textContent="Ho gaya. Neeche green button se download kar lein. Convert another ke liye naya link paste karein.";
+    try{let r=JSON.parse(localStorage.getItem("iuh_recent")||"[]");r.unshift(data.title||"Audio");r=r.slice(0,5);localStorage.setItem("iuh_recent",JSON.stringify(r));showRecent();}catch(e){}
   }catch(e){
     statusEl.className="error";
     statusEl.textContent = location.protocol==="file:"
