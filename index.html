@@ -57,25 +57,45 @@
   .sites{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:22px 0 0}
   .sites span{border:1px solid #333344;border-radius:99px;padding:7px 13px;font-size:13px;color:#cfc9b8}
   h2{color:#e8c766;margin-top:0}
-  .music-tools{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
-  .music-tools input{flex:1;min-width:180px;padding:14px;border-radius:14px;border:1px solid #333344;background:#0e0e14;color:#fff;font-size:16px;outline:none}
-  .music-tools input:focus{border-color:#e8c766}
-  .track{display:flex;gap:12px;align-items:center;background:#0e0e14;border:1px solid #2a2a36;border-radius:16px;padding:14px;margin-top:10px}
+  .music-gallery{margin-top:26px;background:linear-gradient(160deg,#191923 0%,#101018 58%,#171208 100%);border:1px solid #57451d;border-radius:24px;padding:22px;box-shadow:0 18px 50px rgba(0,0,0,.5),inset 0 1px 0 rgba(243,210,122,.14)}
+  .gallery-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+  .gallery-kicker{font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#cbbd8f;margin-bottom:6px}
+  .music-gallery h2{font-size:30px;line-height:1.15;margin:0}
+  .gallery-count{flex:0 0 auto;background:linear-gradient(135deg,#f3d27a,#c9962e);color:#161006;border-radius:99px;padding:9px 13px;font-size:14px;font-weight:900;white-space:nowrap;box-shadow:0 8px 22px rgba(201,150,46,.28)}
+  .gallery-intro{margin:12px 0 0}
+  .music-tools{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+  .music-tools input{flex:1;min-width:180px;padding:15px;border-radius:14px;border:1px solid #3a3a4d;background:#0b0b11;color:#fff;font-size:16px;outline:none}
+  .music-tools input:focus{border-color:#e8c766;box-shadow:0 0 0 3px rgba(232,199,102,.14)}
+  #musicCount{font-size:14px;color:#d8d2c2;margin-top:10px}
+  .music-section{margin-top:22px;padding-top:20px;border-top:1px solid #3a3a4d}
+  .music-section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .music-section-head h3{margin:0;font-size:22px;color:#f3d27a;line-height:1.25}
+  .music-section-head p{margin:6px 0 0;font-size:14px;color:#b8b2a3;line-height:1.55}
+  .section-count{flex:0 0 auto;background:#22222e;border:1px solid #57451d;color:#f3d27a;border-radius:99px;padding:7px 11px;font-size:13px;font-weight:900;white-space:nowrap}
+  .music-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:14px}
+  .track{display:flex;flex-direction:column;background:linear-gradient(165deg,#1c1c28,#0d0d14);border:1px solid #38384a;border-radius:20px;padding:14px;box-shadow:0 12px 30px rgba(0,0,0,.35);overflow:hidden}
+  .track.playing{border-color:#e8c766;box-shadow:0 0 0 2px rgba(232,199,102,.2),0 14px 34px rgba(0,0,0,.42)}
+  .track-cover{position:relative;min-height:112px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 20%,rgba(243,210,122,.42),transparent 42%),linear-gradient(145deg,#33270d,#15151d 62%,#09090f);border:1px solid rgba(232,199,102,.28);margin-bottom:14px}
+  .track-cover svg{width:54px;height:54px;color:#f3d27a;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
+  .track-format{position:absolute;top:10px;right:10px;background:rgba(11,11,15,.82);border:1px solid rgba(232,199,102,.45);color:#f3d27a;border-radius:99px;padding:5px 9px;font-size:11px;font-weight:900;letter-spacing:1px}
   .track-main{flex:1;min-width:0}
-  .track-title{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .track-meta{font-size:13px;color:#b8b2a3;margin-top:4px}
-  .track-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-  .small-btn{width:auto;margin:0;padding:10px 13px;border-radius:11px;font-size:14px}
+  .track-title{font-size:17px;font-weight:800;line-height:1.35;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .track-meta{font-size:13px;color:#b8b2a3;margin-top:7px;line-height:1.55;overflow-wrap:anywhere}
+  .track-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px}
+  .small-btn{width:100%;margin:0;padding:11px 10px;border-radius:11px;font-size:14px}
   .play-btn{background:linear-gradient(135deg,#f3d27a,#c9962e);color:#161006}
   .ghost-btn{background:#22222e;color:#f5f1e6;border:1px solid #3a3a4d}
   .danger-btn{background:#3a1717;color:#ffb4b4;border:1px solid #6b2a2a}
+  .move-btn{background:linear-gradient(135deg,#2fae5f,#1d7a40);color:#fff}
+  .copy-btn{background:#1d2b3a;color:#bfe0ff;border:1px solid #33506e}
   .rename-input{width:100%;padding:12px;border-radius:11px;border:1px solid #e8c766;background:#15151d;color:#fff;font-size:16px;outline:none}
   #musicPlayer{width:100%;margin-top:14px;display:none}
-  .empty-music{color:#b8b2a3;line-height:1.6;padding:8px 0}
-  .add-music-btn{margin-top:4px}
+  .empty-music{grid-column:1/-1;text-align:center;color:#d8d2c2;line-height:1.65;padding:28px 18px;border:1px dashed #57451d;border-radius:18px;background:rgba(11,11,15,.58)}
+  .empty-music strong{display:block;color:#f3d27a;font-size:18px;margin-bottom:6px}
+  .add-music-btn{margin-top:16px;font-size:17px}
   #addMusicStatus{font-size:14px;color:#9fe8b1;line-height:1.5;margin-top:10px;min-height:21px}
   #addMusicStatus.error{color:#ff9c9c}
-  @media(max-width:560px){.track{align-items:flex-start;flex-direction:column}.track-actions{justify-content:flex-start}} section p{line-height:1.7;color:#d8d2c2} .note{font-size:13px;color:#8f8a7c;text-align:center;line-height:1.6;margin-top:22px}
+  @media(max-width:560px){.music-gallery{padding:18px}.music-gallery h2{font-size:27px}.gallery-head{align-items:center}.gallery-count{padding:8px 11px}} section p{line-height:1.7;color:#d8d2c2} .note{font-size:13px;color:#8f8a7c;text-align:center;line-height:1.6;margin-top:22px}
 </style>
 </head>
 <body>
@@ -121,18 +141,37 @@
   </div>
 
   <div class="sites"><span>YouTube</span><span>Facebook</span><span>Instagram</span><span>TikTok</span><span>More</span></div>
-  <section class="card" style="margin-top:18px" id="my-music">
-    <h2>My Music — Private Library</h2>
-    <p>Converted audio automatically saves here, privately inside this browser/app on your device. You can also add music already saved in your gallery or files. It is not uploaded to a public gallery, and every user sees only their own music. Use Rename to give any track a clear name.</p>
+  <section class="music-gallery" id="my-music" aria-labelledby="myMusicHeading">
+    <div class="gallery-head">
+      <div>
+        <div class="gallery-kicker">Private on this device</div>
+        <h2 id="myMusicHeading">My Music Gallery</h2>
+      </div>
+      <div class="gallery-count" id="musicTotalCount" aria-live="polite">0 tracks</div>
+    </div>
+    <p class="gallery-intro">Two separate sections: <strong>Download Section</strong> for music converted/downloaded from a link, and <strong>Mobile Gallery</strong> for music added from your mobile gallery or files. From Download you can move or copy any track into Mobile Gallery. Your music stays privately inside this browser/app on your device — every user sees only their own music.</p>
     <button class="add-music-btn" id="addMusicBtn" type="button">Add Music from Gallery / Files</button>
     <input id="addMusicInput" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.opus,.aac,.flac" multiple hidden>
     <div id="addMusicStatus" role="status" aria-live="polite"></div>
     <div class="music-tools">
-      <input id="musicSearch" type="search" placeholder="Search my music..." aria-label="Search my music">
+      <input id="musicSearch" type="search" placeholder="Search my music gallery..." aria-label="Search my music gallery">
     </div>
-    <div id="musicCount" class="track-meta"></div>
+    <div id="musicCount" aria-live="polite"></div>
     <audio id="musicPlayer" controls preload="metadata"></audio>
-    <div id="musicList"><div class="empty-music">Loading your private music...</div></div>
+    <div class="music-section" id="download-section">
+      <div class="music-section-head">
+        <div><h3>Download Section</h3><p>Link se convert/download kiya hua music, date aur time ke sath — taake pata chale aaj kya download kiya.</p></div>
+        <div class="section-count" id="downloadCount" aria-live="polite">0 tracks</div>
+      </div>
+      <div class="music-list" id="downloadList"><div class="empty-music"><strong>Loading...</strong>Your downloaded tracks will appear here.</div></div>
+    </div>
+    <div class="music-section" id="mobile-gallery-section">
+      <div class="music-section-head">
+        <div><h3>Mobile Gallery</h3><p>Mobile gallery/files se add kiya hua music. Download Section se move ya copy kiya hua music bhi yahan aata hai.</p></div>
+        <div class="section-count" id="mobileCount" aria-live="polite">0 tracks</div>
+      </div>
+      <div class="music-list" id="mobileList"><div class="empty-music"><strong>Loading...</strong>Your mobile gallery tracks will appear here.</div></div>
+    </div>
   </section>
   
   <section class="card" style="margin-top:18px" id="link-to-mp3"><h2>Link to MP3 Converter Online</h2><p>IUH MP3 Grabber is a free online <strong>link to MP3</strong> tool by IUH Studio. Paste a public video link, choose quality, and this <strong>MP3 converter</strong> turns your <strong>video link to audio</strong> in seconds. It works as a <strong>video to MP3</strong> and <strong>video to audio</strong> converter on mobile or PC — no installation and no sign-up needed.</p></section>
@@ -208,36 +247,74 @@ function escapeHtml(x){return String(x||"").replace(/[&<>"']/g,c=>({"&":"&amp;",
 function trackExtension(track){const fromName=String(track.filename||"").match(/\.([a-z0-9]{2,5})$/i);return (fromName?fromName[1]:(track.format||"mp3")).toLowerCase();}
 function cleanTrackTitle(value,track){let title=String(value||"").trim().replace(/\s+/g," ");const ext=trackExtension(track);if(title.toLowerCase().endsWith("."+ext))title=title.slice(0,-(ext.length+1)).trim();return title;}
 function filenameForTrack(track){const ext=trackExtension(track);let base=cleanTrackTitle(track.title||track.filename||"audio",track).replace(/[\\/:*?"<>|]/g,"-").replace(/^\.+|\.+$/g,"").trim();if(!base)base="audio";return base+"."+ext;}
+function normalizeMusicSearch(value){return String(value||"").toLowerCase().replace(/[_-]+/g," ").replace(/\s+/g," ").trim();}
+function trackMatchesSearch(track,query){
+  const q=normalizeMusicSearch(query);
+  if(!q)return true;
+  const haystack=normalizeMusicSearch([track.title,track.filename].filter(Boolean).join(" "));
+  return q.split(" ").every(word=>haystack.includes(word));
+}
+function trackSource(track){return track&&track.source==="download"?"download":"mobile";}
 async function loadMusic(){
   try{
     const rows=await musicTx("readonly",store=>store.getAll());
     musicTracks=(rows||[]).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-  }catch(e){musicTracks=[];$("musicList").innerHTML='<div class="empty-music">My Music is browser mein available nahi hai.</div>';}
+  }catch(e){musicTracks=[];$("musicTotalCount").textContent="0 tracks";$("musicCount").textContent="";$("downloadCount").textContent="0 tracks";$("mobileCount").textContent="0 tracks";const errHtml='<div class="empty-music"><strong>My Music Gallery available nahi hai</strong>Ye browser/app private music storage support nahi kar raha.</div>';$("downloadList").innerHTML=errHtml;$("mobileList").innerHTML=errHtml;return;}
   renderMusic();
 }
+function trackCardHtml(t){
+  const when=t.createdAt?new Date(t.createdAt).toLocaleString():"";
+  const source=trackSource(t);
+  const whenLabel=t.copiedAt?("Copied to gallery: "+new Date(t.copiedAt).toLocaleString()):(source==="download"?("Downloaded: "+when):("Added: "+when));
+  const playing=currentTrackId===t.id && !$("musicPlayer").paused;
+  const renaming=String(renamingTrackId)===String(t.id);
+  const titleHtml=renaming
+    ? '<input class="rename-input" type="text" maxlength="120" value="'+escapeHtml(cleanTrackTitle(t.title||t.filename||"Audio",t))+'" data-rename-input="'+escapeHtml(t.id)+'" aria-label="New track name">'
+    : '<div class="track-title" title="'+escapeHtml(t.title||t.filename||"Audio")+'">'+escapeHtml(t.title||t.filename||"Audio")+'</div>';
+  let actionsHtml;
+  if(renaming){
+    actionsHtml='<button class="small-btn play-btn" type="button" data-action="save-rename" data-id="'+escapeHtml(t.id)+'">Save</button><button class="small-btn ghost-btn" type="button" data-action="cancel-rename" data-id="'+escapeHtml(t.id)+'">Cancel</button>';
+  }else{
+    actionsHtml='<button class="small-btn play-btn" type="button" data-action="play" data-id="'+escapeHtml(t.id)+'">'+(playing?"Pause":"Play")+'</button><button class="small-btn ghost-btn" type="button" data-action="rename" data-id="'+escapeHtml(t.id)+'">Rename</button><button class="small-btn ghost-btn" type="button" data-action="download" data-id="'+escapeHtml(t.id)+'">Download</button><button class="small-btn danger-btn" type="button" data-action="delete" data-id="'+escapeHtml(t.id)+'">Delete</button>';
+    if(source==="download"){
+      actionsHtml+='<button class="small-btn move-btn" type="button" data-action="move-to-gallery" data-id="'+escapeHtml(t.id)+'">Move to Gallery</button><button class="small-btn copy-btn" type="button" data-action="copy-to-gallery" data-id="'+escapeHtml(t.id)+'">Copy to Gallery</button>';
+    }
+  }
+  const formatLabel=String(t.format||trackExtension(t)||"audio").toUpperCase();
+  const metaHtml=[formatBytes(t.size),whenLabel].filter(Boolean).map(escapeHtml).join("<br>");
+  return '<article class="track'+(playing?' playing':'')+'"><div class="track-cover" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span class="track-format">'+escapeHtml(formatLabel)+'</span></div><div class="track-main">'+titleHtml+'<div class="track-meta">'+metaHtml+'</div></div><div class="track-actions">'+actionsHtml+'</div></article>';
+}
+function renderMusicSection(listId,countId,allRows,rows,emptyTitle,emptyText){
+  $(countId).textContent=allRows.length+(allRows.length===1?" track":" tracks");
+  if(!rows.length){
+    $(listId).innerHTML=allRows.length
+      ? '<div class="empty-music"><strong>No matching music found</strong>Search ka naam change karke dobara try karein.</div>'
+      : '<div class="empty-music"><strong>'+emptyTitle+'</strong>'+emptyText+'</div>';
+    return;
+  }
+  $(listId).innerHTML=rows.map(trackCardHtml).join("");
+}
 function renderMusic(){
-  const q=($("musicSearch").value||"").trim().toLowerCase();
-  const rows=musicTracks.filter(t=>!q||String(t.title||"").toLowerCase().includes(q)||String(t.filename||"").toLowerCase().includes(q));
-  $("musicCount").textContent=musicTracks.length?musicTracks.length+" track(s) saved privately on this device":"No tracks saved yet";
-  if(!rows.length){$("musicList").innerHTML='<div class="empty-music">'+(musicTracks.length?"Search se koi track nahi mila.":"Abhi My Music khaali hai. Upar se convert karein ya Add Music se gallery/files ka music yahan add karein.")+'</div>';return;}
-  $("musicList").innerHTML=rows.map(t=>{
-    const when=t.createdAt?new Date(t.createdAt).toLocaleString():"";
-    const playing=currentTrackId===t.id && !$("musicPlayer").paused;
-    const renaming=String(renamingTrackId)===String(t.id);
-    const titleHtml=renaming
-      ? '<input class="rename-input" type="text" maxlength="120" value="'+escapeHtml(cleanTrackTitle(t.title||t.filename||"Audio",t))+'" data-rename-input="'+escapeHtml(t.id)+'" aria-label="New track name">'
-      : '<div class="track-title" title="'+escapeHtml(t.title||t.filename||"Audio")+'">'+escapeHtml(t.title||t.filename||"Audio")+'</div>';
-    const actionsHtml=renaming
-      ? '<button class="small-btn play-btn" type="button" data-action="save-rename" data-id="'+escapeHtml(t.id)+'">Save</button><button class="small-btn ghost-btn" type="button" data-action="cancel-rename" data-id="'+escapeHtml(t.id)+'">Cancel</button>'
-      : '<button class="small-btn play-btn" type="button" data-action="play" data-id="'+escapeHtml(t.id)+'">'+(playing?"Pause":"Play")+'</button><button class="small-btn ghost-btn" type="button" data-action="rename" data-id="'+escapeHtml(t.id)+'">Rename</button><button class="small-btn ghost-btn" type="button" data-action="download" data-id="'+escapeHtml(t.id)+'">Download</button><button class="small-btn danger-btn" type="button" data-action="delete" data-id="'+escapeHtml(t.id)+'">Delete</button>';
-    return '<div class="track"><div class="track-main">'+titleHtml+'<div class="track-meta">'+escapeHtml([t.format?String(t.format).toUpperCase():"",formatBytes(t.size),when].filter(Boolean).join(" • "))+'</div></div><div class="track-actions">'+actionsHtml+'</div></div>';
-  }).join("");
+  const q=($("musicSearch").value||"").trim();
+  const downloadAll=musicTracks.filter(t=>trackSource(t)==="download");
+  const mobileAll=musicTracks.filter(t=>trackSource(t)==="mobile");
+  const downloadRows=downloadAll.filter(t=>trackMatchesSearch(t,q));
+  const mobileRows=mobileAll.filter(t=>trackMatchesSearch(t,q));
+  $("musicTotalCount").textContent=musicTracks.length+(musicTracks.length===1?" track":" tracks");
+  $("musicCount").textContent=musicTracks.length
+    ? (q?"Showing "+(downloadRows.length+mobileRows.length)+" of "+musicTracks.length+" saved track(s) — Download: "+downloadRows.length+", Mobile Gallery: "+mobileRows.length
+        :"Download Section: "+downloadAll.length+" track(s) · Mobile Gallery: "+mobileAll.length+" track(s)")
+    : "No tracks saved yet";
+  renderMusicSection("downloadList","downloadCount",downloadAll,downloadRows,
+    "Download Section is empty","Convert a link above and the downloaded music will save here automatically with date and time.");
+  renderMusicSection("mobileList","mobileCount",mobileAll,mobileRows,
+    "Mobile Gallery is empty","Tap “Add Music from Gallery / Files” to add music from your mobile, or move/copy a track from the Download Section.");
 }
 async function saveToMyMusic(data){
   const res=await fetch(data.download_url);
   if(!res.ok)throw new Error("Converted file My Music mein save nahi ho saki");
   const blob=await res.blob();
-  const track={id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())+"-"+Math.random().toString(16).slice(2)),title:data.title||data.filename||"Audio",filename:data.filename||"audio.mp3",format:$("format").value,size:blob.size,createdAt:Date.now(),blob:blob};
+  const track={id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())+"-"+Math.random().toString(16).slice(2)),title:data.title||data.filename||"Audio",filename:data.filename||"audio.mp3",format:$("format").value,size:blob.size,createdAt:Date.now(),source:"download",blob:blob};
   await musicTx("readwrite",store=>store.put(track));
   await loadMusic();
   return track;
@@ -268,7 +345,7 @@ async function addFilesToMyMusic(fileList){
     const track={
       id:(crypto.randomUUID?crypto.randomUUID():String(baseTime)+"-"+i+"-"+Math.random().toString(16).slice(2)),
       title:title,filename:file.name||(title+"."+ext),format:ext,size:file.size,
-      createdAt:baseTime+i,blob:file
+      createdAt:baseTime+i,source:"mobile",blob:file
     };
     try{await musicTx("readwrite",store=>store.put(track));saved++;}
     catch(e){failed++;}
@@ -276,7 +353,7 @@ async function addFilesToMyMusic(fileList){
   await loadMusic();
   button.disabled=false;button.textContent="Add Music from Gallery / Files";
   status.className=(failed&&!saved)?"error":"";
-  status.textContent=saved+" track(s) My Music private library mein add ho gaye."+
+  status.textContent=saved+" track(s) Mobile Gallery section mein add ho gaye."+
     (skipped?" "+skipped+" non-audio file(s) skip ho gayin.":"")+
     (failed?" "+failed+" file(s) save nahi ho sakin; device storage check karein.":"");
 }
@@ -295,18 +372,18 @@ $("musicSearch").addEventListener("input",renderMusic);
 $("musicPlayer").addEventListener("play",renderMusic);
 $("musicPlayer").addEventListener("pause",renderMusic);
 $("musicPlayer").addEventListener("ended",renderMusic);
-$("musicList").addEventListener("click",async e=>{
+$("my-music").addEventListener("click",async e=>{
   const btn=e.target.closest("button[data-action]");if(!btn)return;
   const track=musicTracks.find(t=>String(t.id)===String(btn.dataset.id));if(!track)return;
   const player=$("musicPlayer");
   if(btn.dataset.action==="rename"){
     renamingTrackId=track.id;renderMusic();
-    const input=$("musicList").querySelector('input[data-rename-input="'+CSS.escape(String(track.id))+'"]');
+    const input=$("my-music").querySelector('input[data-rename-input="'+CSS.escape(String(track.id))+'"]');
     if(input){input.focus();input.select();}
   }else if(btn.dataset.action==="cancel-rename"){
     renamingTrackId=null;renderMusic();
   }else if(btn.dataset.action==="save-rename"){
-    const input=$("musicList").querySelector('input[data-rename-input="'+CSS.escape(String(track.id))+'"]');
+    const input=$("my-music").querySelector('input[data-rename-input="'+CSS.escape(String(track.id))+'"]');
     const newTitle=cleanTrackTitle(input?input.value:"",track);
     if(!newTitle){if(input){input.focus();input.setAttribute("aria-invalid","true");}return;}
     track.title=newTitle;track.filename=filenameForTrack(track);
@@ -319,15 +396,35 @@ $("musicList").addEventListener("click",async e=>{
     renderMusic();
   }else if(btn.dataset.action==="download"){
     const url=URL.createObjectURL(track.blob);const a=document.createElement("a");a.href=url;a.download=filenameForTrack(track);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }else if(btn.dataset.action==="move-to-gallery"){
+    btn.disabled=true;btn.textContent="Moving...";
+    try{
+      track.source="mobile";delete track.copiedAt;
+      await musicTx("readwrite",store=>store.put(track));
+      await loadMusic();
+      const st=$("addMusicStatus");st.className="";st.textContent="“"+(track.title||track.filename||"Track")+"” Download Section se Mobile Gallery mein move ho gaya.";
+    }catch(err){btn.disabled=false;btn.textContent="Move to Gallery";alert("Move nahi ho saka. Dobara try karein.");}
+  }else if(btn.dataset.action==="copy-to-gallery"){
+    btn.disabled=true;btn.textContent="Copying...";
+    try{
+      const now=Date.now();
+      const copy=Object.assign({},track,{
+        id:(crypto.randomUUID?crypto.randomUUID():String(now)+"-copy-"+Math.random().toString(16).slice(2)),
+        source:"mobile",createdAt:now,copiedAt:now,originalCreatedAt:track.createdAt||null
+      });
+      await musicTx("readwrite",store=>store.put(copy));
+      await loadMusic();
+      const st=$("addMusicStatus");st.className="";st.textContent="“"+(track.title||track.filename||"Track")+"” ki copy Mobile Gallery mein ban gayi. Original Download Section mein bhi hai.";
+    }catch(err){btn.disabled=false;btn.textContent="Copy to Gallery";alert("Copy nahi ho saki. Dobara try karein.");}
   }else if(btn.dataset.action==="delete"){
     if(!confirm("Ye track My Music se delete kar dein?"))return;
     if(currentTrackId===track.id){player.pause();player.removeAttribute("src");player.load();player.style.display="none";currentTrackId=null;if(currentObjectUrl){URL.revokeObjectURL(currentObjectUrl);currentObjectUrl=null;}}
     await musicTx("readwrite",store=>store.delete(track.id));await loadMusic();
   }
 });
-$("musicList").addEventListener("keydown",e=>{
+$("my-music").addEventListener("keydown",e=>{
   const input=e.target.closest("input[data-rename-input]");if(!input)return;
-  if(e.key==="Enter"){e.preventDefault();const btn=$("musicList").querySelector('button[data-action="save-rename"][data-id="'+CSS.escape(input.dataset.renameInput)+'"]');if(btn)btn.click();}
+  if(e.key==="Enter"){e.preventDefault();const btn=$("my-music").querySelector('button[data-action="save-rename"][data-id="'+CSS.escape(input.dataset.renameInput)+'"]');if(btn)btn.click();}
   else if(e.key==="Escape"){e.preventDefault();renamingTrackId=null;renderMusic();}
 });
 loadMusic();
@@ -347,8 +444,8 @@ $("convertBtn").addEventListener("click", async ()=>{
     $("resultTitle").textContent = data.title || "Your MP3 is ready";
     const a=$("downloadLink"); a.href=data.download_url; a.setAttribute("download", data.filename || "audio.mp3");
     $("result").style.display="block";
-    statusEl.textContent="Ho gaya. My Music private library mein save ho raha hai...";
-    try{await saveToMyMusic(data);statusEl.textContent="Ho gaya. Audio My Music private library mein save ho gaya hai. Wahan se play ya download kar lein.";}
+    statusEl.textContent="Ho gaya. Download Section mein save ho raha hai...";
+    try{await saveToMyMusic(data);statusEl.textContent="Ho gaya. Audio Download Section mein save ho gaya hai. Wahan se play, download, ya Move/Copy to Gallery kar lein.";}
     catch(saveErr){statusEl.textContent="Conversion ho gaya, lekin My Music mein save nahi ho saka. Green button se download kar lein.";}
     try{let r=JSON.parse(localStorage.getItem("iuh_recent")||"[]");r.unshift(data.title||"Audio");r=r.slice(0,5);localStorage.setItem("iuh_recent",JSON.stringify(r));showRecent();}catch(e){}
   }catch(e){
