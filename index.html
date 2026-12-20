@@ -105,6 +105,39 @@
   .empty-music strong{display:block;color:#f3d27a;font-size:18px;margin-bottom:6px}
   .add-music-btn{margin-top:16px;font-size:17px}
   .music-section-body .add-music-btn{margin-top:14px}
+  /* Section colours: Download = gold/bronze, Mobile Gallery = emerald/teal */
+  .section-toggle-main{flex:1}
+  .section-icon{flex:0 0 auto;width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center}
+  .section-icon svg{width:27px;height:27px}
+  .download-toggle{background:radial-gradient(circle at 12% 0%,rgba(243,210,122,.30),transparent 46%),linear-gradient(150deg,#3d2c0d 0%,#211806 55%,#120e06 100%);border:1px solid #c9962e;box-shadow:0 14px 34px rgba(0,0,0,.42),0 0 0 1px rgba(243,210,122,.08) inset}
+  .download-toggle:hover{border-color:#f3d27a}
+  .download-toggle[aria-expanded="true"]{border-color:#f3d27a;background:radial-gradient(circle at 12% 0%,rgba(243,210,122,.42),transparent 50%),linear-gradient(150deg,#4a350f 0%,#271c08 55%,#151006 100%);box-shadow:0 16px 38px rgba(0,0,0,.46),0 0 24px rgba(201,150,46,.22)}
+  .download-toggle .section-icon{background:linear-gradient(145deg,#f3d27a,#c9962e);color:#241806;box-shadow:0 10px 24px rgba(201,150,46,.35)}
+  .download-toggle .section-toggle-title{color:#f6d98a}
+  .download-toggle .section-toggle-sub{color:#e8d9b0}
+  .download-toggle .section-count{background:linear-gradient(135deg,#f3d27a,#c9962e);border-color:#f3d27a;color:#241806}
+  .download-toggle .section-chevron{color:#f3d27a}
+  .mobile-toggle{background:radial-gradient(circle at 12% 0%,rgba(45,212,191,.28),transparent 46%),linear-gradient(150deg,#073b31 0%,#0a2a24 55%,#061511 100%);border:1px solid #1fae8a;box-shadow:0 14px 34px rgba(0,0,0,.42),0 0 0 1px rgba(94,234,212,.08) inset}
+  .mobile-toggle:hover{border-color:#5eead4}
+  .mobile-toggle[aria-expanded="true"]{border-color:#5eead4;background:radial-gradient(circle at 12% 0%,rgba(45,212,191,.40),transparent 50%),linear-gradient(150deg,#0a4a3c 0%,#0c332a 55%,#071a15 100%);box-shadow:0 16px 38px rgba(0,0,0,.46),0 0 24px rgba(31,174,138,.24)}
+  .mobile-toggle .section-icon{background:linear-gradient(145deg,#5eead4,#14957a);color:#04231b;box-shadow:0 10px 24px rgba(31,174,138,.35)}
+  .mobile-toggle .section-toggle-title{color:#8ff2d2}
+  .mobile-toggle .section-toggle-sub{color:#bdeadd}
+  .mobile-toggle .section-count{background:linear-gradient(135deg,#5eead4,#14957a);border-color:#5eead4;color:#04231b}
+  .mobile-toggle .section-chevron{color:#5eead4}
+  .section-toggle:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .download-section .music-section-body{margin-top:10px;padding:14px;border-radius:20px;border:1px solid rgba(201,150,46,.45);background:linear-gradient(165deg,rgba(61,44,13,.55),rgba(18,14,6,.72))}
+  .mobile-section .music-section-body{margin-top:10px;padding:14px;border-radius:20px;border:1px solid rgba(31,174,138,.48);background:linear-gradient(165deg,rgba(7,59,49,.58),rgba(6,21,17,.74))}
+  .download-section .track{border-color:rgba(201,150,46,.45)}
+  .mobile-section .track{border-color:rgba(31,174,138,.48)}
+  .mobile-section .track-cover{background:radial-gradient(circle at 30% 20%,rgba(94,234,212,.38),transparent 42%),linear-gradient(145deg,#073b31,#0a1f1a 62%,#06110e);border-color:rgba(94,234,212,.30)}
+  .mobile-section .track-cover svg{color:#5eead4}
+  .mobile-section .track-format{border-color:rgba(94,234,212,.48);color:#8ff2d2}
+  .download-section .empty-music{border-color:#c9962e;background:rgba(36,24,6,.55)}
+  .mobile-section .empty-music{border-color:#1fae8a;background:rgba(4,35,27,.55)}
+  .mobile-section .empty-music strong{color:#8ff2d2}
+  .mobile-section .add-music-btn{background:linear-gradient(135deg,#2dd4bf,#14957a);color:#04231b;box-shadow:0 12px 28px rgba(31,174,138,.30)}
+  @media(max-width:560px){.section-toggle{padding:16px;gap:11px}.section-icon{width:44px;height:44px;border-radius:14px}.section-icon svg{width:23px;height:23px}.section-toggle-title{font-size:20px}.section-toggle-sub{font-size:13px}.download-section .music-section-body,.mobile-section .music-section-body{padding:12px}}
   #addMusicStatus{font-size:14px;color:#9fe8b1;line-height:1.5;margin-top:10px;min-height:21px}
   #addMusicStatus.error{color:#ff9c9c}
   @media(max-width:560px){.music-gallery{padding:18px}.music-gallery h2{font-size:27px}.gallery-head{align-items:center}.gallery-count{padding:8px 11px}} section p{line-height:1.7;color:#d8d2c2} .note{font-size:13px;color:#8f8a7c;text-align:center;line-height:1.6;margin-top:22px}
@@ -168,18 +201,18 @@
     <div id="musicCount" aria-live="polite"></div>
     <div id="addMusicStatus" role="status" aria-live="polite"></div>
     <audio id="musicPlayer" controls preload="metadata"></audio>
-    <div class="music-section" id="download-section">
-      <button class="section-toggle" id="downloadToggle" type="button" data-section-toggle="download" aria-expanded="false" aria-controls="downloadBody">
-        <span class="section-toggle-main"><span class="section-toggle-title">Download Section</span><span class="section-toggle-sub">Link se convert/download kiya hua music. Tap karke open karein.</span></span>
+    <div class="music-section download-section" id="download-section">
+      <button class="section-toggle download-toggle" id="downloadToggle" type="button" data-section-toggle="download" aria-expanded="false" aria-controls="downloadBody">
+        <span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span><span class="section-toggle-main"><span class="section-toggle-title">Download Section</span><span class="section-toggle-sub">Link se convert/download kiya hua music. Tap karke open karein.</span></span>
         <span class="section-toggle-side"><span class="section-count" id="downloadCount" aria-live="polite">0 tracks</span><span class="section-chevron" aria-hidden="true">▾</span></span>
       </button>
       <div class="music-section-body" id="downloadBody" hidden>
         <div class="music-list" id="downloadList"></div>
       </div>
     </div>
-    <div class="music-section" id="mobile-gallery-section">
-      <button class="section-toggle" id="mobileToggle" type="button" data-section-toggle="mobile" aria-expanded="false" aria-controls="mobileBody">
-        <span class="section-toggle-main"><span class="section-toggle-title">Mobile Gallery</span><span class="section-toggle-sub">Mobile se add kiya hua music. Tap karke open karein, add bhi andar se hoga.</span></span>
+    <div class="music-section mobile-section" id="mobile-gallery-section">
+      <button class="section-toggle mobile-toggle" id="mobileToggle" type="button" data-section-toggle="mobile" aria-expanded="false" aria-controls="mobileBody">
+        <span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg></span><span class="section-toggle-main"><span class="section-toggle-title">Mobile Gallery</span><span class="section-toggle-sub">Mobile se add kiya hua music. Tap karke open karein, add bhi andar se hoga.</span></span>
         <span class="section-toggle-side"><span class="section-count" id="mobileCount" aria-live="polite">0 tracks</span><span class="section-chevron" aria-hidden="true">▾</span></span>
       </button>
       <div class="music-section-body" id="mobileBody" hidden>
