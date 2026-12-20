@@ -67,7 +67,18 @@
   .music-tools input{flex:1;min-width:180px;padding:15px;border-radius:14px;border:1px solid #3a3a4d;background:#0b0b11;color:#fff;font-size:16px;outline:none}
   .music-tools input:focus{border-color:#e8c766;box-shadow:0 0 0 3px rgba(232,199,102,.14)}
   #musicCount{font-size:14px;color:#d8d2c2;margin-top:10px}
-  .music-section{margin-top:22px;padding-top:20px;border-top:1px solid #3a3a4d}
+  .music-section{margin-top:16px}
+  .section-toggle{width:100%;margin:0;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px;border-radius:20px;background:linear-gradient(150deg,#23232f,#111119);border:1px solid #57451d;color:#f5f1e6;box-shadow:0 12px 30px rgba(0,0,0,.35);cursor:pointer}
+  .section-toggle:hover{border-color:#e8c766}
+  .section-toggle[aria-expanded="true"]{border-color:#e8c766;background:linear-gradient(150deg,#2b2412,#14141d)}
+  .section-toggle-main{min-width:0}
+  .section-toggle-title{display:block;font-size:23px;font-weight:900;color:#f3d27a;line-height:1.2}
+  .section-toggle-sub{display:block;margin-top:6px;font-size:14px;font-weight:500;color:#b8b2a3;line-height:1.5}
+  .section-toggle-side{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+  .section-chevron{font-size:22px;color:#f3d27a;line-height:1;transition:transform .2s}
+  .section-toggle[aria-expanded="true"] .section-chevron{transform:rotate(180deg)}
+  .music-section-body{padding:4px 2px 8px}
+  .music-section-body[hidden]{display:none}
   .music-section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
   .music-section-head h3{margin:0;font-size:22px;color:#f3d27a;line-height:1.25}
   .music-section-head p{margin:6px 0 0;font-size:14px;color:#b8b2a3;line-height:1.55}
@@ -93,6 +104,7 @@
   .empty-music{grid-column:1/-1;text-align:center;color:#d8d2c2;line-height:1.65;padding:28px 18px;border:1px dashed #57451d;border-radius:18px;background:rgba(11,11,15,.58)}
   .empty-music strong{display:block;color:#f3d27a;font-size:18px;margin-bottom:6px}
   .add-music-btn{margin-top:16px;font-size:17px}
+  .music-section-body .add-music-btn{margin-top:14px}
   #addMusicStatus{font-size:14px;color:#9fe8b1;line-height:1.5;margin-top:10px;min-height:21px}
   #addMusicStatus.error{color:#ff9c9c}
   @media(max-width:560px){.music-gallery{padding:18px}.music-gallery h2{font-size:27px}.gallery-head{align-items:center}.gallery-count{padding:8px 11px}} section p{line-height:1.7;color:#d8d2c2} .note{font-size:13px;color:#8f8a7c;text-align:center;line-height:1.6;margin-top:22px}
@@ -149,28 +161,32 @@
       </div>
       <div class="gallery-count" id="musicTotalCount" aria-live="polite">0 tracks</div>
     </div>
-    <p class="gallery-intro">Two separate sections: <strong>Download Section</strong> for music converted/downloaded from a link, and <strong>Mobile Gallery</strong> for music added from your mobile gallery or files. From Download you can move or copy any track into Mobile Gallery. Your music stays privately inside this browser/app on your device — every user sees only their own music.</p>
-    <button class="add-music-btn" id="addMusicBtn" type="button">Add Music from Gallery / Files</button>
-    <input id="addMusicInput" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.opus,.aac,.flac" multiple hidden>
-    <div id="addMusicStatus" role="status" aria-live="polite"></div>
+    <p class="gallery-intro">Your music stays hidden inside the gallery until you open a section or search for it — just like a gallery. Tap <strong>Download Section</strong> for link downloads, or <strong>Mobile Gallery</strong> for music added from your mobile. Your music stays privately inside this browser/app on your device — every user sees only their own music.</p>
     <div class="music-tools">
       <input id="musicSearch" type="search" placeholder="Search my music gallery..." aria-label="Search my music gallery">
     </div>
     <div id="musicCount" aria-live="polite"></div>
+    <div id="addMusicStatus" role="status" aria-live="polite"></div>
     <audio id="musicPlayer" controls preload="metadata"></audio>
     <div class="music-section" id="download-section">
-      <div class="music-section-head">
-        <div><h3>Download Section</h3><p>Link se convert/download kiya hua music, date aur time ke sath — taake pata chale aaj kya download kiya.</p></div>
-        <div class="section-count" id="downloadCount" aria-live="polite">0 tracks</div>
+      <button class="section-toggle" id="downloadToggle" type="button" data-section-toggle="download" aria-expanded="false" aria-controls="downloadBody">
+        <span class="section-toggle-main"><span class="section-toggle-title">Download Section</span><span class="section-toggle-sub">Link se convert/download kiya hua music. Tap karke open karein.</span></span>
+        <span class="section-toggle-side"><span class="section-count" id="downloadCount" aria-live="polite">0 tracks</span><span class="section-chevron" aria-hidden="true">▾</span></span>
+      </button>
+      <div class="music-section-body" id="downloadBody" hidden>
+        <div class="music-list" id="downloadList"></div>
       </div>
-      <div class="music-list" id="downloadList"><div class="empty-music"><strong>Loading...</strong>Your downloaded tracks will appear here.</div></div>
     </div>
     <div class="music-section" id="mobile-gallery-section">
-      <div class="music-section-head">
-        <div><h3>Mobile Gallery</h3><p>Mobile gallery/files se add kiya hua music. Download Section se move ya copy kiya hua music bhi yahan aata hai.</p></div>
-        <div class="section-count" id="mobileCount" aria-live="polite">0 tracks</div>
+      <button class="section-toggle" id="mobileToggle" type="button" data-section-toggle="mobile" aria-expanded="false" aria-controls="mobileBody">
+        <span class="section-toggle-main"><span class="section-toggle-title">Mobile Gallery</span><span class="section-toggle-sub">Mobile se add kiya hua music. Tap karke open karein, add bhi andar se hoga.</span></span>
+        <span class="section-toggle-side"><span class="section-count" id="mobileCount" aria-live="polite">0 tracks</span><span class="section-chevron" aria-hidden="true">▾</span></span>
+      </button>
+      <div class="music-section-body" id="mobileBody" hidden>
+        <button class="add-music-btn" id="addMusicBtn" type="button">Add Music from Gallery / Files</button>
+        <input id="addMusicInput" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.opus,.aac,.flac" multiple hidden>
+        <div class="music-list" id="mobileList"></div>
       </div>
-      <div class="music-list" id="mobileList"><div class="empty-music"><strong>Loading...</strong>Your mobile gallery tracks will appear here.</div></div>
     </div>
   </section>
   
@@ -229,7 +245,7 @@ showRecent();
 // My Music: private per-browser/per-device library in IndexedDB.
 // Har user ka music usi ke browser/app storage mein rehta hai; server/public gallery par nahi jata.
 const MUSIC_DB="iuh_mp3_my_music", MUSIC_STORE="tracks";
-let musicTracks=[], currentTrackId=null, currentObjectUrl=null, renamingTrackId=null;
+let musicTracks=[], currentTrackId=null, currentObjectUrl=null, renamingTrackId=null, openMusicSection=null;
 function openMusicDB(){return new Promise((resolve,reject)=>{
   if(!("indexedDB" in window)){reject(new Error("IndexedDB supported nahi hai"));return;}
   const req=indexedDB.open(MUSIC_DB,1);
@@ -259,7 +275,7 @@ async function loadMusic(){
   try{
     const rows=await musicTx("readonly",store=>store.getAll());
     musicTracks=(rows||[]).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-  }catch(e){musicTracks=[];$("musicTotalCount").textContent="0 tracks";$("musicCount").textContent="";$("downloadCount").textContent="0 tracks";$("mobileCount").textContent="0 tracks";const errHtml='<div class="empty-music"><strong>My Music Gallery available nahi hai</strong>Ye browser/app private music storage support nahi kar raha.</div>';$("downloadList").innerHTML=errHtml;$("mobileList").innerHTML=errHtml;return;}
+  }catch(e){musicTracks=[];$("musicTotalCount").textContent="0 tracks";$("musicCount").textContent="";$("downloadCount").textContent="0 tracks";$("mobileCount").textContent="0 tracks";const errHtml='<div class="empty-music"><strong>My Music Gallery available nahi hai</strong>Ye browser/app private music storage support nahi kar raha.</div>';$("downloadList").innerHTML=errHtml;$("mobileList").innerHTML=errHtml;const st=$("addMusicStatus");st.className="error";st.textContent="My Music Gallery is browser/app mein available nahi hai.";return;}
   renderMusic();
 }
 function trackCardHtml(t){
@@ -284,8 +300,9 @@ function trackCardHtml(t){
   const metaHtml=[formatBytes(t.size),whenLabel].filter(Boolean).map(escapeHtml).join("<br>");
   return '<article class="track'+(playing?' playing':'')+'"><div class="track-cover" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span class="track-format">'+escapeHtml(formatLabel)+'</span></div><div class="track-main">'+titleHtml+'<div class="track-meta">'+metaHtml+'</div></div><div class="track-actions">'+actionsHtml+'</div></article>';
 }
-function renderMusicSection(listId,countId,allRows,rows,emptyTitle,emptyText){
+function renderMusicSection(listId,countId,allRows,rows,emptyTitle,emptyText,visible){
   $(countId).textContent=allRows.length+(allRows.length===1?" track":" tracks");
+  if(!visible){$(listId).innerHTML="";return;}
   if(!rows.length){
     $(listId).innerHTML=allRows.length
       ? '<div class="empty-music"><strong>No matching music found</strong>Search ka naam change karke dobara try karein.</div>'
@@ -296,19 +313,32 @@ function renderMusicSection(listId,countId,allRows,rows,emptyTitle,emptyText){
 }
 function renderMusic(){
   const q=($("musicSearch").value||"").trim();
+  const searching=!!q;
   const downloadAll=musicTracks.filter(t=>trackSource(t)==="download");
   const mobileAll=musicTracks.filter(t=>trackSource(t)==="mobile");
   const downloadRows=downloadAll.filter(t=>trackMatchesSearch(t,q));
   const mobileRows=mobileAll.filter(t=>trackMatchesSearch(t,q));
+  // Default dono sections BAND: front par koi track card nahi.
+  // Search mein matching results ke liye dono sections auto-open (filtered).
+  const downloadOpen=searching||openMusicSection==="download";
+  const mobileOpen=searching||openMusicSection==="mobile";
+  $("downloadBody").hidden=!downloadOpen;
+  $("mobileBody").hidden=!mobileOpen;
+  $("downloadToggle").setAttribute("aria-expanded",downloadOpen?"true":"false");
+  $("mobileToggle").setAttribute("aria-expanded",mobileOpen?"true":"false");
   $("musicTotalCount").textContent=musicTracks.length+(musicTracks.length===1?" track":" tracks");
   $("musicCount").textContent=musicTracks.length
-    ? (q?"Showing "+(downloadRows.length+mobileRows.length)+" of "+musicTracks.length+" saved track(s) — Download: "+downloadRows.length+", Mobile Gallery: "+mobileRows.length
-        :"Download Section: "+downloadAll.length+" track(s) · Mobile Gallery: "+mobileAll.length+" track(s)")
+    ? (searching?"Showing "+(downloadRows.length+mobileRows.length)+" of "+musicTracks.length+" saved track(s) — Download: "+downloadRows.length+", Mobile Gallery: "+mobileRows.length
+        :"Download Section: "+downloadAll.length+" track(s) · Mobile Gallery: "+mobileAll.length+" track(s) — section tap karke open karein")
     : "No tracks saved yet";
   renderMusicSection("downloadList","downloadCount",downloadAll,downloadRows,
-    "Download Section is empty","Convert a link above and the downloaded music will save here automatically with date and time.");
+    "Download Section is empty","Convert a link above and the downloaded music will save here automatically with date and time.",downloadOpen);
   renderMusicSection("mobileList","mobileCount",mobileAll,mobileRows,
-    "Mobile Gallery is empty","Tap “Add Music from Gallery / Files” to add music from your mobile, or move/copy a track from the Download Section.");
+    "Mobile Gallery is empty","Tap “Add Music from Gallery / Files” to add music from your mobile, or move/copy a track from the Download Section.",mobileOpen);
+}
+function closeMusicSections(){
+  openMusicSection=null;
+  const search=$("musicSearch");if(search)search.value="";
 }
 async function saveToMyMusic(data){
   const res=await fetch(data.download_url);
@@ -316,6 +346,7 @@ async function saveToMyMusic(data){
   const blob=await res.blob();
   const track={id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())+"-"+Math.random().toString(16).slice(2)),title:data.title||data.filename||"Audio",filename:data.filename||"audio.mp3",format:$("format").value,size:blob.size,createdAt:Date.now(),source:"download",blob:blob};
   await musicTx("readwrite",store=>store.put(track));
+  closeMusicSections();
   await loadMusic();
   return track;
 }
@@ -350,10 +381,11 @@ async function addFilesToMyMusic(fileList){
     try{await musicTx("readwrite",store=>store.put(track));saved++;}
     catch(e){failed++;}
   }
+  closeMusicSections();
   await loadMusic();
   button.disabled=false;button.textContent="Add Music from Gallery / Files";
   status.className=(failed&&!saved)?"error":"";
-  status.textContent=saved+" track(s) Mobile Gallery section mein add ho gaye."+
+  status.textContent=saved+" track(s) Mobile Gallery mein add ho gaye. Dekhne ke liye Mobile Gallery open karein."+
     (skipped?" "+skipped+" non-audio file(s) skip ho gayin.":"")+
     (failed?" "+failed+" file(s) save nahi ho sakin; device storage check karein.":"");
 }
@@ -368,11 +400,19 @@ function setPlayerTrack(track){
   currentObjectUrl=URL.createObjectURL(track.blob);currentTrackId=track.id;
   player.src=currentObjectUrl;player.style.display="block";
 }
-$("musicSearch").addEventListener("input",renderMusic);
+$("musicSearch").addEventListener("input",()=>{if(!($("musicSearch").value||"").trim())openMusicSection=null;renderMusic();});
 $("musicPlayer").addEventListener("play",renderMusic);
 $("musicPlayer").addEventListener("pause",renderMusic);
 $("musicPlayer").addEventListener("ended",renderMusic);
 $("my-music").addEventListener("click",async e=>{
+  const toggle=e.target.closest("button[data-section-toggle]");
+  if(toggle){
+    const section=toggle.dataset.sectionToggle;
+    if(($("musicSearch").value||"").trim()){$("musicSearch").value="";openMusicSection=section;}
+    else openMusicSection=(openMusicSection===section?null:section);
+    renderMusic();
+    return;
+  }
   const btn=e.target.closest("button[data-action]");if(!btn)return;
   const track=musicTracks.find(t=>String(t.id)===String(btn.dataset.id));if(!track)return;
   const player=$("musicPlayer");
@@ -445,7 +485,7 @@ $("convertBtn").addEventListener("click", async ()=>{
     const a=$("downloadLink"); a.href=data.download_url; a.setAttribute("download", data.filename || "audio.mp3");
     $("result").style.display="block";
     statusEl.textContent="Ho gaya. Download Section mein save ho raha hai...";
-    try{await saveToMyMusic(data);statusEl.textContent="Ho gaya. Audio Download Section mein save ho gaya hai. Wahan se play, download, ya Move/Copy to Gallery kar lein.";}
+    try{await saveToMyMusic(data);statusEl.textContent="Ho gaya. Audio Download Section mein save ho gaya hai. Neeche My Music Gallery mein Download Section open karke dekhein — wahan se play, download, ya Move/Copy to Gallery kar lein.";}
     catch(saveErr){statusEl.textContent="Conversion ho gaya, lekin My Music mein save nahi ho saka. Green button se download kar lein.";}
     try{let r=JSON.parse(localStorage.getItem("iuh_recent")||"[]");r.unshift(data.title||"Audio");r=r.slice(0,5);localStorage.setItem("iuh_recent",JSON.stringify(r));showRecent();}catch(e){}
   }catch(e){
